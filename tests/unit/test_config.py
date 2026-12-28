@@ -10,6 +10,8 @@ from huehub.config import HueConfig, _apply_toml, load_config, save_config
 class TestLoadConfig:
     def test_defaults(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("HUE_CONFIG_DIR", str(tmp_path))
+        # conftest.py sets it for every test.
+        monkeypatch.delenv("HUE_TLS_MODE", raising=False)
         cfg = load_config()
         assert cfg.bridge.host is None
         assert cfg.tls.mode == "auto"
